@@ -1,0 +1,251 @@
+{
+  "info": {
+    "name": "PharmaTrace API",
+    "description": "Complete API collection for PharmaTrace IoT + Blockchain Medicine Tracking System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "Register Batch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"batchId\": \"BATCH001\",\n  \"manufacturer\": \"0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb\",\n  \"metadata\": {\n    \"productName\": \"Vaccine XYZ\",\n    \"quantity\": 1000,\n    \"expiryDate\": \"2025-12-31\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/registerBatch",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "registerBatch"]
+        }
+      }
+    },
+    {
+      "name": "Log Sensor Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"batchId\": \"BATCH001\",\n  \"temperature\": 5.5,\n  \"humidity\": 50.0,\n  \"gps\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.0060\n  },\n  \"pressure\": 1013.25\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/logSensorData",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "logSensorData"]
+        }
+      }
+    },
+    {
+      "name": "Log Sensor Data (Alert Trigger)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"batchId\": \"BATCH001\",\n  \"temperature\": 12.0,\n  \"humidity\": 55.0,\n  \"gps\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.0060\n  },\n  \"pressure\": 1013.25\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/logSensorData",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "logSensorData"]
+        }
+      }
+    },
+    {
+      "name": "Transfer Ownership",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"batchId\": \"BATCH001\",\n  \"from\": \"0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb\",\n  \"to\": \"0x8ba1f109551bD432803012645Hac136c22C9\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/transferOwnership",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "transferOwnership"]
+        }
+      }
+    },
+    {
+      "name": "Approve Batch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"batchId\": \"BATCH001\",\n  \"fdaAddress\": \"0xFDA1234567890123456789012345678901234567\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/approveBatch",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "approveBatch"]
+        }
+      }
+    },
+    {
+      "name": "Verify QR Code",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/verifyQR?batchId=BATCH001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "verifyQR"],
+          "query": [
+            {
+              "key": "batchId",
+              "value": "BATCH001"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Alerts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/alert",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "alert"]
+        }
+      }
+    },
+    {
+      "name": "Get Alerts by Batch",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/alert?batchId=BATCH001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "alert"],
+          "query": [
+            {
+              "key": "batchId",
+              "value": "BATCH001"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Batches",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/batches",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "batches"]
+        }
+      }
+    },
+    {
+      "name": "Get Batches by Owner",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/batches?owner=0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "batches"],
+          "query": [
+            {
+              "key": "owner",
+              "value": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Sensor Data",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/sensorData?batchId=BATCH001&limit=50",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "sensorData"],
+          "query": [
+            {
+              "key": "batchId",
+              "value": "BATCH001"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+
